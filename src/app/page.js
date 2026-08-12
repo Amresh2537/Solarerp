@@ -1,69 +1,28 @@
 import Image from "next/image";
+import Brand from "../components/Brand";
+import DemoButton from "../components/DemoButton";
+import DemoModal from "../components/DemoModal";
+import WhatsAppButton from "../components/WhatsAppButton";
+
+const featureData = [
+  ["⌘", "Lead Management", ["Capture & organize leads", "Assign to sales reps", "Track lead stages", "Never miss a follow-up"], "bg-blue-50 text-blue-600"], ["▤", "Quotations", ["Create professional quotes", "Track quotation status", "Monitor conversion rates", "Complete quote history"], "bg-amber-50 text-amber-600"], ["⌖", "Site Visits & Booking", ["Schedule site visits", "Assign team members", "Track bookings", "Maintain visit records"], "bg-emerald-50 text-emerald-600"], ["□", "Project Tracking", ["Track installation progress", "Project pipeline view", "Real-time project status", "From booking to commissioning"], "bg-violet-50 text-violet-600"], ["♧", "Field Team Management", ["Live team tracking", "Field rep visibility", "Worklog monitoring", "Activity logs"], "bg-sky-50 text-sky-600"], ["▣", "Expense Management", ["Add project expenses", "Track spending", "Maintain records", "Improve cost visibility"], "bg-orange-50 text-orange-600"], ["♕", "Analytics & Reports", ["Real-time dashboards", "Revenue overview", "Performance analytics", "Custom reports"], "bg-pink-50 text-pink-600"], ["⚙", "Settings & Admin", ["User roles & permissions", "System settings", "Data security", "Activity logs"], "bg-indigo-50 text-indigo-600"],
+];
+const solutions = [["Solar EPC Companies", "Manage multiple projects, installations, and teams seamlessly.", "🏢"], ["Solar Installers", "Track customers from enquiry to commissioning efficiently.", "🛠️"], ["Solar Dealers", "Manage leads, quotations, and sales pipeline effectively.", "🤝"], ["Growing Solar Teams", "Replace spreadsheets with a smart platform that grows with you.", "👥"]];
+
+function SectionLabel({ children, green = false }) { return <p className={`mb-3 text-[9px] font-bold ${green ? "text-emerald-600" : "text-blue-600"}`}>{children}</p>; }
+
+function FeatureCard({ feature: [icon, title, points, colors] }) { return <article className="flex min-h-40 gap-2 rounded-xl border border-slate-200 p-4 shadow-sm shadow-slate-900/[.02]"><i className={`grid h-7 w-7 shrink-0 place-items-center rounded-md text-base not-italic ${colors}`}>{icon}</i><div><h3 className="mt-1 text-xs font-bold text-[#082354]">{title}</h3><ul className="mt-3 space-y-1 text-[9px] leading-4 text-slate-500">{points.map(point => <li key={point} className="before:mr-1.5 before:text-blue-500 before:content-['•']">{point}</li>)}</ul></div></article>; }
+
+function Footer() { const cols = [["Product", "Features", "Pricing", "Updates", "Roadmap"], ["Solutions", "EPC Companies", "Installers", "Dealers", "Solar Teams"], ["Resources", "Blog", "Guides", "Help Center", "Videos"], ["Company", "About Us", "Contact Us", "Privacy Policy", "Terms & Conditions"]]; return <footer className="grid gap-7 bg-gradient-to-br from-[#031b4b] to-[#082862] px-6 py-9 text-white sm:grid-cols-3 lg:grid-cols-[2fr_repeat(4,1fr)_2fr] lg:px-[max(24px,calc((100vw-1340px)/2))]"><div className="sm:col-span-3 lg:col-span-1"><Brand light/><p className="mt-5 max-w-52 text-[11px] leading-5 text-blue-100">SolarFlow is an all-in-one platform to manage your solar business from lead to installation and beyond.</p><span className="text-xs">●　●　●　●</span></div>{cols.map(([heading, ...links]) => <div key={heading}><h3 className="mb-4 text-xs font-bold">{heading}</h3>{links.map(link => <a className="mb-2 block text-[11px] text-blue-100 hover:text-white" href="#" key={link}>{link}</a>)}</div>)}<div className="rounded-lg border border-blue-300/20 p-4"><h3 className="mb-3 text-xs font-bold">Stay Updated</h3><p className="mb-4 text-[10px] leading-4 text-blue-100">Subscribe to our newsletter for updates and solar business insights.</p><label className="flex h-9 overflow-hidden rounded bg-blue-950/30"><input className="min-w-0 flex-1 bg-transparent px-3 text-[10px] outline-none placeholder:text-blue-100" placeholder="Enter your email"/><button className="w-9 bg-emerald-500 text-lg">→</button></label></div><small className="sm:col-span-3 lg:col-start-2 lg:col-end-6 text-[10px] text-blue-100">© 2026 InfotechBrains. All rights reserved.</small></footer>; }
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  return <main className="overflow-hidden bg-white text-[#082354]"><header className="mx-auto flex h-20 max-w-[1380px] items-center justify-between px-5"><Brand/><nav className="hidden gap-10 text-xs font-bold lg:flex"><a href="#features">Features</a><a href="#solutions">Solutions</a><a href="#pricing">Pricing</a><a href="#resources">Resources</a><a href="#about">About Us</a></nav><DemoButton/></header>
+    <section className="mx-auto grid max-w-[1380px] items-center gap-8 bg-[radial-gradient(circle_at_78%_35%,#e8f4ff,transparent_37%)] px-5 py-10 lg:min-h-[646px] lg:grid-cols-[44%_56%]"><div className="text-center lg:text-left"><p className="mb-5 flex items-center justify-center gap-2 text-sm text-slate-600 lg:justify-start">☀ <b className="text-xl text-[#082354]">SolarFlow</b><span className="text-[8px]">Management Platform</span></p><h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Power Your Solar Business.<br/><span className="text-emerald-700">Grow Without Limits.</span></h1><p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-slate-600 lg:mx-0">The all-in-one platform to manage leads, projects, teams, and operations for solar EPCs, installers &amp; dealers.</p><div className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[9px] font-bold text-slate-500 lg:justify-start"><span className="text-emerald-600">● <i className="not-italic text-slate-500">All-in-One Platform</i></span><span className="text-emerald-600">● <i className="not-italic text-slate-500">Real-Time Insights</i></span><span className="text-emerald-600">● <i className="not-italic text-slate-500">Boost Productivity</i></span><span className="text-emerald-600">● <i className="not-italic text-slate-500">Scale Your Business</i></span></div><div className="mt-7 flex justify-center gap-3 lg:justify-start"><DemoButton/><a className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-xs font-bold" href="#product"><span className="text-emerald-600">▶</span> Watch Product Tour</a></div><div className="mt-7 flex items-center justify-center gap-3 lg:justify-start"><div className="flex"><i className="-mr-2 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-slate-100 text-lg not-italic">👨🏽</i><i className="-mr-2 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-slate-100 text-lg not-italic">👩🏻</i><i className="-mr-2 grid h-8 w-8 place-items-center rounded-full border-2 border-white bg-slate-100 text-lg not-italic">👨🏻</i></div><p className="text-left text-[10px] leading-4 text-slate-500"><b className="text-slate-600">Trusted by Solar EPC Companies,</b><br/>Installers &amp; Growing Solar Teams</p></div></div><div className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-white/70 bg-white shadow-2xl shadow-blue-950/15"><Image src="/images/graph.png" alt="SolarFlow analytics dashboard" width={850} height={567} priority className="h-auto w-full"/><div className="absolute left-[1%] top-[2%] flex h-[8%] w-[19%] items-center bg-white pl-[2%] text-[1.5vw] font-bold text-slate-900 sm:text-sm">SolarFlow</div></div></section>
+    <section className="flex flex-wrap items-center justify-center gap-y-4 bg-gradient-to-r from-[#031c4e] to-[#062862] px-5 py-6 text-white"><div className="w-full text-center md:w-72 md:text-left"><h2 className="text-xl font-bold leading-tight">One Platform.<br/>Complete Control.</h2><p className="mt-2 text-xs leading-5 text-blue-100">Manage your entire solar business from one powerful dashboard.</p></div>{["Capture Leads", "Site Visits", "Create Quotations", "Confirm Bookings", "Track Projects", "Manage Teams", "Analytics & Reports"].map((item, i) => <div key={item} className="flex h-16 min-w-20 flex-col items-center justify-center border-l border-blue-400/25 px-3 text-center text-[9px] font-bold"><i className="mb-1 grid h-7 w-7 place-items-center rounded-md bg-blue-900 text-base text-sky-300 not-italic">{["♧", "⌖", "▤", "♧", "◉", "♙", "♕"][i]}</i>{item}</div>)}</section>
+    <section id="features" className="mx-auto grid max-w-[1380px] gap-6 px-5 py-12 lg:grid-cols-[305px_1fr]"><div className="text-center lg:text-left"><SectionLabel>FEATURES</SectionLabel><h2 className="text-2xl font-bold leading-tight tracking-tight">Everything You Need to Run<br/>Your Solar Business Efficiently</h2></div><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{featureData.map(feature => <FeatureCard key={feature[1]} feature={feature}/>)}</div></section>
+    <section className="mx-auto grid max-w-[1380px] gap-6 px-5 pb-4 md:grid-cols-2"><article className="relative min-h-[310px] overflow-hidden rounded-xl bg-emerald-50 p-7"><SectionLabel green>◉ LIVE PROJECT TRACKING</SectionLabel><h2 className="text-2xl font-bold leading-tight">See Every Project.<br/>Anytime, Anywhere.</h2><p className="mt-4 max-w-64 text-xs leading-6 text-slate-600">Track all your solar projects on an interactive map. Get location-based insights and progress in real time.</p><a className="mt-4 inline-block rounded-lg border border-emerald-200 bg-white px-3 py-2 text-[11px] font-bold" href="#projects">View Project Map <b className="ml-2 text-emerald-600">→</b></a><div className="absolute bottom-4 right-4 h-48 w-[48%] rounded-lg bg-[linear-gradient(135deg,#eaf2d9_20%,#d4e8d4_21%,#d4e8d4_40%,#f3e3cf_41%,#f3e3cf_44%,#d4e8d4_45%)]"><i className="absolute left-1/3 top-1/4 text-xl text-blue-600 not-italic">●</i><i className="absolute right-4 top-4 text-xl text-rose-500 not-italic">●</i><div className="absolute bottom-4 right-3 rounded bg-white p-3 text-[9px] shadow-lg"><b className="mb-2 block">SolarFlow HQ　»</b><span className="block">New Delhi, India</span><span className="block">Active Projects: 12</span></div></div></article><article className="relative min-h-[310px] overflow-hidden rounded-xl bg-blue-50 p-7"><SectionLabel>◉ POWERFUL DASHBOARD</SectionLabel><h2 className="text-2xl font-bold leading-tight">Real-time Insights.<br/>Better Decisions.</h2><p className="mt-4 max-w-64 text-xs leading-6 text-slate-600">Get a bird&apos;s-eye view of your business performance and make data-driven decisions with confidence.</p><a className="mt-4 inline-block rounded-lg border border-blue-200 bg-white px-3 py-2 text-[11px] font-bold text-blue-600" href="#dashboard">Explore Dashboard <b className="ml-2">→</b></a><div className="absolute bottom-5 right-5 w-[43%] rounded-lg bg-white p-4 shadow-lg"><small className="block text-[9px]">Monthly Revenue</small><b className="block text-base">₹18,45,000 <em className="text-[8px] not-italic text-emerald-600">+18.6%</em></b><div className="mt-4 flex h-24 items-end justify-around border-b border-slate-200"><i className="h-[45%] w-4 rounded-t bg-blue-600"/><i className="h-[62%] w-4 rounded-t bg-blue-600"/><i className="h-[75%] w-4 rounded-t bg-blue-600"/><i className="h-[94%] w-4 rounded-t bg-blue-600"/></div></div></article></section>
+    <section id="solutions" className="mx-auto max-w-[1380px] px-5 py-10"><div className="text-center"><p className="text-xs font-bold">Trusted by Solar Businesses Across India</p><div className="mt-6 flex flex-wrap justify-around gap-5 text-sm font-bold text-slate-500"><b>☀ SolarBright</b><b>◈ SUNMAX</b><b>◉ GreenVolt</b><b>☼ PrimeSolar</b><b>✹ Radiant</b><b>△ EcoRay</b></div></div><div className="mt-12"><SectionLabel>SOLUTIONS FOR EVERY SOLAR BUSINESS</SectionLabel><h2 className="text-2xl font-bold">Built for Every Solar Professional</h2><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]"><p className="text-xs leading-6 text-slate-600">Whether you are an EPC, installer, dealer, or growing team, our platform adapts to your business needs.</p>{solutions.map(([title, text, emoji]) => <article className="rounded-lg border border-slate-200 bg-slate-50 p-3" key={title}><i className="block h-14 text-center text-4xl not-italic">{emoji}</i><h3 className="text-xs font-bold">{title}</h3><p className="mt-2 text-[9px] leading-4 text-slate-500">{text}</p></article>)}</div></div><article className="mt-10 grid overflow-hidden rounded-2xl bg-slate-50 md:grid-cols-2"><div className="p-7 sm:p-10"><SectionLabel>ONE PLATFORM, COMPLETE VISIBILITY</SectionLabel><h2 className="text-3xl font-bold leading-tight">Bring every solar operation together.</h2><p className="mt-4 max-w-md text-sm leading-7 text-slate-600">From first enquiry to project completion, SolarFlow gives your team a clear view of every customer, project, and performance metric.</p><div className="mt-6"><DemoButton>Explore the Platform</DemoButton></div></div><div className="relative min-h-72"><Image src="/images/onhousesolar.png" alt="Solar home powered by the SolarFlow platform" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-center"/></div></article></section>
+    <section id="contact" className="relative mx-auto my-2 flex min-h-52 max-w-[1380px] flex-col justify-between overflow-hidden rounded-xl px-7 py-8 text-white md:flex-row md:items-center md:px-10"><Image src="/images/solar.png" alt="Solar engineer using a tablet" fill sizes="(max-width: 768px) 100vw, 1380px" className="object-cover object-[58%_center]"/><div className="absolute inset-0 bg-gradient-to-r from-[#061c51] via-[#092969e8] to-[#09296955]"/><div className="relative"><h2 className="text-2xl font-bold leading-tight md:text-3xl">Ready to Take Your Solar Business<br/>to the <span className="text-emerald-400">Next Level?</span></h2><p className="mt-3 max-w-md text-xs leading-5 text-blue-100">Join hundreds of solar businesses that are already growing faster with SolarFlow.</p></div><div className="relative mt-6 text-left md:mt-0 md:text-center"><p className="mb-3 text-[9px]">● No Credit Card Required　 ✓ Quick Onboarding　 ☻ Dedicated Support</p><DemoButton>Book Your Free Demo Now</DemoButton><small className="mt-2 block text-[9px]">Schedule a personalized demo and see the platform in action.</small></div></section>
+    <section className="mx-auto max-w-[1380px] px-5 py-8 text-center"><h2 className="text-xl font-bold">Frequently Asked Questions</h2><div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">{["Is this software only for solar companies?", "Can I manage both sales and projects?", "Can my field team use the system?", "Does it provide reports?", "Can the system grow with my business?"].map(question => <details className="rounded-lg border border-slate-200 p-3 text-left text-[10px] font-bold" key={question}><summary className="flex cursor-pointer list-none justify-between gap-2">{question}<b>⌄</b></summary><p className="mt-2 text-[9px] font-normal leading-4 text-slate-500">Yes. SolarFlow makes day-to-day solar operations simpler as your team grows.</p></details>)}</div></section><Footer/><DemoModal/><WhatsAppButton/>
+  </main>;
 }
