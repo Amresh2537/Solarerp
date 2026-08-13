@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+:root {
+  --ink: #071d42;
+  --blue: #1458d6;
+  --green: #16a66a;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--ink); }
+::selection { background: #bfdbfe; color: #071d42; }
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.float-soft { animation: float-soft 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-soft { animation: none; }
+}
